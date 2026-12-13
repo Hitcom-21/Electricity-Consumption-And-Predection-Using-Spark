@@ -8,6 +8,7 @@ from pyspark.sql.functions import (
     max as spark_max,
     min as spark_min,
     hour,
+    add_months,
     to_date,
     year,
     month,
@@ -123,9 +124,12 @@ for column in numeric_columns:
 
 df_clean = df_clean.withColumn(
     "Day",
-    to_date(
-        col("Date"),
-        "d/M/yyyy"
+    add_months(
+        to_date(
+            col("Date"),
+            "d/M/yyyy"
+        ),
+        144
     )
 )
 

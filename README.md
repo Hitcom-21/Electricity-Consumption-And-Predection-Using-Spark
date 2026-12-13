@@ -195,6 +195,12 @@ Electricity-Consumption-Spark/
 ├── templates/
 │   └── index.html
 │
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── dashboard.js
+│
 ├── .gitignore
 │
 └── README.md
@@ -220,11 +226,21 @@ Handles the machine learning workflow for training, testing, and generating ener
 
 #### `app.py`
 
-Contains the application component used to present or access the project functionality.
+Runs the Flask dashboard and its PySpark-powered data APIs. Dashboard dates are displayed
+12 years later than the source dataset (2006–2010 appears as 2018–2022); the underlying
+measurements are unchanged.
 
 #### `templates/index.html`
 
-Provides the HTML interface for the application.
+Provides the HTML5 structure for the dashboard.
+
+#### `static/css/style.css`
+
+Contains the dashboard styles.
+
+#### `static/js/dashboard.js`
+
+Handles dashboard interactions and requests data from the Flask APIs.
 
 #### `model_metrics.csv`
 
