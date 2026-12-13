@@ -182,25 +182,20 @@ These metrics help measure how closely the predicted energy demand matches the a
 ```text
 Electricity-Consumption-Spark/
 │
-├── analysis.py
-├── app.py
-├── data_cleaning.py
-├── data_inspection.py
-├── prediction.py
+├── python/
+│   ├── analysis.py
+│   ├── app.py
+│   ├── data_cleaning.py
+│   ├── data_inspection.py
+│   └── prediction.py
+├── web/
+│   ├── index.html
+│   ├── style.css
+│   └── dashboard.js
 ├── requirements.txt
 │
 ├── model_metrics.csv
 ├── prediction_results.csv
-│
-├── templates/
-│   └── index.html
-│
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── dashboard.js
-│
 ├── .gitignore
 │
 └── README.md
@@ -208,39 +203,29 @@ Electricity-Consumption-Spark/
 
 ### File Description
 
-#### `data_inspection.py`
+#### `python/data_inspection.py`
 
 Used for inspecting the dataset and understanding its structure, columns, data types, and data quality.
 
-#### `data_cleaning.py`
+#### `python/data_cleaning.py`
 
 Handles preprocessing and cleaning of the electricity consumption data.
 
-#### `analysis.py`
+#### `python/analysis.py`
 
 Performs electricity consumption analysis and identifies important patterns and trends.
 
-#### `prediction.py`
+#### `python/prediction.py`
 
 Handles the machine learning workflow for training, testing, and generating energy demand predictions.
 
-#### `app.py`
+#### `python/app.py`
 
-Runs the Flask dashboard and its PySpark-powered data APIs. Dashboard dates are displayed
-12 years later than the source dataset (2006–2010 appears as 2018–2022); the underlying
-measurements are unchanged.
+Contains the application component used to present or access the project functionality.
 
-#### `templates/index.html`
+#### `web/index.html`, `web/style.css`, and `web/dashboard.js`
 
-Provides the HTML5 structure for the dashboard.
-
-#### `static/css/style.css`
-
-Contains the dashboard styles.
-
-#### `static/js/dashboard.js`
-
-Handles dashboard interactions and requests data from the Flask APIs.
+Provide the HTML, CSS, and JavaScript for the Flask dashboard. These files are kept together in `web/`.
 
 #### `model_metrics.csv`
 
@@ -307,31 +292,31 @@ After activating the virtual environment and installing the required dependencie
 ### Data Inspection
 
 ```bash
-python data_inspection.py
+python python/data_inspection.py
 ```
 
 ### Data Cleaning
 
 ```bash
-python data_cleaning.py
+python python/data_cleaning.py
 ```
 
 ### Analysis
 
 ```bash
-python analysis.py
+python python/analysis.py
 ```
 
 ### Prediction
 
 ```bash
-python prediction.py
+python python/prediction.py
 ```
 
 If the application component is required:
 
 ```bash
-python app.py
+python python/app.py
 ```
 
 ---

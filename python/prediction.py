@@ -15,6 +15,7 @@ from pyspark.sql.functions import (
 from pyspark.sql.window import Window
 from pyspark.ml.feature import VectorAssembler
 from datetime import date
+from pathlib import Path
 import csv
 
 # ==========================================================
@@ -35,9 +36,11 @@ spark.sparkContext.setLogLevel("WARN")
 # LOAD DATASET
 # ==========================================================
 
-file_path = (
-    "individual+household+electric+power+consumption/"
-    "household_power_consumption.txt"
+project_root = Path(__file__).resolve().parents[1]
+file_path = str(
+    project_root
+    / "individual+household+electric+power+consumption"
+    / "household_power_consumption.txt"
 )
 
 df = spark.read \
@@ -498,7 +501,7 @@ prediction_results = (
 
 prediction_rows = prediction_results.collect()
 
-with open("prediction_results.csv", "w", newline="") as file:
+with open(project_root / "prediction_results.csv", "w", newline="") as file:
     writer = csv.writer(file)
 
     writer.writerow([
@@ -522,7 +525,7 @@ with open("prediction_results.csv", "w", newline="") as file:
 # SAVE MODEL METRICS
 # ==========================================================
 
-with open("model_metrics.csv", "w", newline="") as file:
+with open(project_root / "model_metrics.csv", "w", newline="") as file:
     writer = csv.writer(file)
 
     writer.writerow([

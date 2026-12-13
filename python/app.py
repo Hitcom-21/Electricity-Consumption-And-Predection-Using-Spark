@@ -1,5 +1,6 @@
 from flask import Flask, render_template, jsonify, request
 import csv
+from pathlib import Path
 from pyspark.sql import SparkSession
 
 from pyspark.sql.functions import (
@@ -17,7 +18,15 @@ from pyspark.sql.functions import (
 )
 
 
-app = Flask(__name__)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+WEB_DIR = PROJECT_ROOT / "web"
+
+app = Flask(
+    __name__,
+    template_folder=str(WEB_DIR),
+    static_folder=str(WEB_DIR),
+    static_url_path="/static"
+)
 
 # ==========================================================
 # LOAD PREDICTION RESULTS
@@ -25,7 +34,7 @@ app = Flask(__name__)
 
 prediction_data = []
 
-with open("prediction_results.csv", "r") as file:
+with open(PROJECT_ROOT / "prediction_results.csv", "r") as file:
     reader = csv.DictReader(file)
 
     for row in reader:
@@ -43,7 +52,7 @@ with open("prediction_results.csv", "r") as file:
 
 model_metrics = []
 
-with open("model_metrics.csv", "r") as file:
+with open(PROJECT_ROOT / "model_metrics.csv", "r") as file:
     reader = csv.DictReader(file)
 
     for row in reader:
@@ -74,9 +83,10 @@ spark.sparkContext.setLogLevel("WARN")
 # LOAD DATASET
 # ==========================================================
 
-file_path = (
-    "individual+household+electric+power+consumption/"
-    "household_power_consumption.txt"
+file_path = str(
+    PROJECT_ROOT
+    / "individual+household+electric+power+consumption"
+    / "household_power_consumption.txt"
 )
 
 

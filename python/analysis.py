@@ -1,3 +1,4 @@
+from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     col,
@@ -27,7 +28,12 @@ spark = SparkSession.builder \
 # 2. LOAD DATASET
 # --------------------------------------------------
 
-file_path = "individual+household+electric+power+consumption/household_power_consumption.txt"
+project_root = Path(__file__).resolve().parents[1]
+file_path = str(
+    project_root
+    / "individual+household+electric+power+consumption"
+    / "household_power_consumption.txt"
+)
 
 df = spark.read \
     .option("header", "true") \
